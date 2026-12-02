@@ -110,7 +110,7 @@
     var load = o.eager ? (o.priority ? 'fetchpriority="high" decoding="async"' : 'decoding="async"') : 'loading="lazy" decoding="async"';
     var dim = o.w ? ' width="' + o.w + '" height="' + o.h + '"' : ' width="800" height="550"';
     var img = '<img src="' + src + '" alt="' + alt + '" ' + load + dim + (v && v.jpg ? ' srcset="' + v.jpg + '" sizes="' + sizes + '"' : "") + style + ">";
-    if (!v || !(v.avif || v.webp)) return img;
+    if (o.noAvif || !v || !(v.avif || v.webp)) return img; /* o.noAvif: hero em JPEG (AVIF não pintava em telas retina) */
     return "<picture>" + (v.avif ? '<source type="image/avif" srcset="' + v.avif + '" sizes="' + sizes + '">' : "") + (v.webp ? '<source type="image/webp" srcset="' + v.webp + '" sizes="' + sizes + '">' : "") + img + "</picture>";
   }
   var fleetEl = $("#fleet"), emptyEl = $("#empty"), countEl = $("#count"), sortEl = $("#sort");
@@ -189,17 +189,15 @@
   /* ---------- Hero: carrossel de embarcações ---------- */
   var HERO = [
     { id: "gtx-300", img: "assets/img/m/gtx-300-1.jpg", pos: "66% 50%" },
-    { id: "wake-170", img: "assets/img/m/wake-170-1.jpg", pos: "50% 72%" },
-    { id: "infinity-345", img: "assets/img/m/infinity-345-4.jpg", pos: "28% 62%" },
-    { id: "conquest-180", img: "assets/img/m/conquest-180-1.jpg", pos: "38% 55%" }
+    { id: "solara-410", img: "assets/img/m/hero-solara-410.jpg", pos: "50% 50%" },
+    { id: "infinity-345", img: "assets/img/m/hero-infinity-345.jpg", pos: "45% 55%" }
   ];
   var hs = $("#heroSlides"), hd = $("#heroDots"), hIdx = 0, hTimer = null;
   var HSIZES = "(max-width: 900px) 100vw, 64vw", hPaused = false, hHover = false, hBtn = $("#heroPause");
   HERO.forEach(function (h, i) {
     var b = FROTA.filter(function (x) { return x.id === h.id; })[0]; h.b = b;
     var d = document.createElement("div"); d.className = "hslide";
-    d.innerHTML = pictureHtml(h.img, "", HSIZES, h.pos, { eager: i === 0, priority: i === 0, w: 1600, h: 1100 });
-    if (i > 0) { var im = d.querySelector("img"); if (im) im.setAttribute("loading", "lazy"); }
+    d.innerHTML = pictureHtml(h.img, "", HSIZES, h.pos, { eager: true, priority: i === 0, noAvif: true, w: 1600, h: 1100 });
     hs.appendChild(d);
     var t = document.createElement("button"); t.type = "button";
     t.setAttribute("aria-label", "Mostrar " + b.name); t.addEventListener("click", function () { showHero(i, true); });
@@ -232,7 +230,7 @@
   heroSec.addEventListener("focusout", function () { hHover = false; scheduleHero(); });
   document.addEventListener("visibilitychange", scheduleHero);
   $("#heroNow").addEventListener("click", function () { openSheet(HERO[hIdx].b, this); });
-  showHero(0);
+  showHero(SHOT && Q.get("slide") ? (+Q.get("slide") || 0) : 0);
 
   /* ---------- Ficha ---------- */
   var sheet = $("#sheet"), sMain = $("#sMain"), sThumbs = $("#sThumbs"), gIdx = 0, cur = null, lastFocus = null;
@@ -488,10 +486,10 @@
   /* ---------- Galeria arrastável ---------- */
   var SH = [
     ["assets/img/m/gtx-300-1.jpg", "Sea-Doo GTX 300 Limited na baía de Paraty", 1.501],
-    ["assets/img/m/infinity-345-4.jpg", "Infinity 345 HT em navegação", 0.75],
+    ["assets/img/m/infinity-345-card.jpg", "Infinity 345 HT na marina de Paraty", 1.455],
     ["assets/img/m/paraty-hero-2.jpg", "Pôr do sol sobre a serra, visto da baía", 1.501],
-    ["assets/img/m/wake-170-1.jpg", "Sea-Doo Wake 170 em ação", 0.75],
-    ["assets/img/m/conquest-180-1.jpg", "Conquest 180 Open ancorada", 1.333],
+    ["assets/img/m/wake-170-det1.jpg", "Sea-Doo Wake 170, detalhe do casco", 0.967],
+    ["assets/img/m/wake-170-det2.jpg", "Sea-Doo Wake 170, assentos e painel", 0.923],
     ["assets/img/m/solara-410-3.jpg", "Solara 410 HT na marina, fim de tarde", 0.75],
     ["assets/img/m/paraty-lugar-2.jpg", "Escunas e saveiros ancorados na baía", 1.501],
     ["assets/img/m/gtx-300-5.jpg", "Sea-Doo GTX 300 em contraluz", 1.501],

@@ -49,7 +49,7 @@ window.FROTA = [
     tagline: "Navegação, conforto e desempenho",
     paxDay: 13, paxNight: 4, motor: "1x Mercury 380 hp gasolina", cotas: 8,
     card: M + "infinity-345-card.jpg",
-    gallery: [M + "infinity-345-card.jpg", M + "infinity-345-1.jpg", M + "infinity-345-3.jpg", M + "infinity-345-5.jpg", M + "infinity-345-4.jpg"],
+    gallery: [M + "infinity-345-card.jpg", M + "infinity-345-1.jpg", M + "infinity-345-3.jpg", M + "infinity-345-5.jpg", M + "infinity-345-nav.jpg"],
     items: ["Área gourmet com churrasqueira", "Fogão indução e micro-ondas", "Frigobar, geleira e pia", "Hardtop eletrônico", "TV, som Bluetooth e antena Starlink", "Acesso lateral à proa, piso EVA e escada", "Bote de apoio"] },
 
   { id: "real-330", kind: "lancha", code: "L1", name: "Real 330 Special Edition", alias: "Golden Island", badge: "Chega em 15/12", soon: true,
@@ -84,7 +84,7 @@ window.FROTA = [
     tagline: "Desempenho, versatilidade e diversão",
     paxDay: 3, paxNight: 0, motor: "Rotax 1630 ACE · 170 hp", cotas: 8,
     card: M + "wake-170-card.jpg",
-    gallery: [M + "wake-170-card.jpg", M + "wake-170-capa-1.jpg", M + "wake-170-1.jpg"],
+    gallery: [M + "wake-170-card.jpg", M + "wake-170-det1.jpg", M + "wake-170-det2.jpg", M + "wake-170-capa-1.jpg"],
     items: ["Rotax 1630 ACE de 170 hp", "Sistemas de reverso iBR e iDF anti-detritos", "Torre de wake retrátil", "Som Bluetooth 100 W", "Compartimento de 152 L e porta-objetos seco", "Escada, retrovisores, cabos e âncora", "Casco Polytech"] },
 
   { id: "wake-pro-230", kind: "jet", year: null /* ANO do jet (ex.: 2025): preencha para aparecer no site */, code: "J6", name: "Sea-Doo Wake Pro 230",
@@ -116,4 +116,4 @@ window.DESTINOS = [
 ];
 
 /* cache-bust: força o navegador a buscar as imagens novas */
-(function () { var v = "?v=11"; window.FROTA.forEach(function (f) { f.card += v; f.gallery = f.gallery.map(function (g) { return g + v; }); }); })();
+(function () { var v = "?v=12"; window.FROTA.forEach(function (f) { f.card += v; f.gallery = f.gallery.map(function (g) { return g + v; }); }); })();
