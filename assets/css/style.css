@@ -28,6 +28,9 @@ button { font: inherit; color: inherit; }
 /* ===== Loader e progresso ===== */
 .loader { position: fixed; inset: 0; z-index: 300; background: var(--navy); display: grid; place-content: center; justify-items: center; gap: 26px; transition: opacity .7s var(--ease), visibility .7s; }
 .loader.is-out { opacity: 0; visibility: hidden; }
+/* some sozinho por CSS (~0,3 s), sem esperar o JavaScript: não atrasa a primeira foto (LCP) */
+.loader { animation: loaderfade .3s ease 0s forwards; }
+@keyframes loaderfade { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .loader img { width: 200px; height: auto; }
 .loader__bar { width: 220px; height: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
 .loader__bar i { display: block; height: 100%; width: 0; background: var(--sky); transition: width .25s linear; }

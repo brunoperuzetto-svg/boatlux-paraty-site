@@ -195,11 +195,11 @@
   var HSIZES = "(max-width: 900px) 100vw, 64vw", hPaused = false, hHover = false, hBtn = $("#heroPause");
   HERO.forEach(function (h, i) {
     var b = FROTA.filter(function (x) { return x.id === h.id; })[0]; h.b = b;
-    var d = document.createElement("div"); d.className = "hslide";
+    var d = (i === 0 && hs.firstElementChild) || document.createElement("div"); d.className = i === 0 ? "hslide is-on" : "hslide";   /* slide 1 já vem no HTML (prerender) */
     /* só o 1º slide carrega na hora (LCP); os outros entram logo após o load da página (ou antes, se alguém trocar de slide) */
     h.el = d; h.html = function () { return pictureHtml(h.img, "", HSIZES, h.pos, { eager: true, priority: i === 0, noAvif: false, w: 1600, h: 1100 }); };
-    if (i === 0 || SHOT) d.innerHTML = h.html();
-    hs.appendChild(d);
+    if (i > 0 && SHOT) d.innerHTML = h.html();
+    if (!d.parentNode) hs.appendChild(d);
     var t = document.createElement("button"); t.type = "button";
     t.setAttribute("aria-label", "Mostrar " + b.name); t.addEventListener("click", function () { showHero(i, true); });
     hd.appendChild(t);
