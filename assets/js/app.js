@@ -131,7 +131,6 @@
     } else {
       c = document.createElement("button");
       c.type = "button"; c.className = "card reveal"; c.dataset.id = b.id; c.style.order = idx;
-    c.setAttribute("aria-label", "Ver ficha: " + b.name);
     c.innerHTML =
       '<div class="card__img">' + pictureHtml(b.card, esc(b.name) + ' em Paraty', CARD_SIZES, b.cardPos) +
       (b.badge ? '<span class="badge' + (b.soon ? " badge--soon" : "") + '">' + esc(b.badge) + "</span>" : "") +
