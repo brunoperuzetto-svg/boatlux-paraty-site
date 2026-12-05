@@ -116,4 +116,4 @@ window.DESTINOS = [
 ];
 
 /* cache-bust: força o navegador a buscar as imagens novas */
-(function () { var v = "?v=12"; window.FROTA.forEach(function (f) { f.card += v; f.gallery = f.gallery.map(function (g) { return g + v; }); }); })();
+(function () { var v = "?v=2"; window.FROTA.forEach(function (f) { f.card += v; f.gallery = f.gallery.map(function (g) { return g + v; }); }); })();

@@ -110,7 +110,7 @@
     var load = o.eager ? (o.priority ? 'fetchpriority="high" decoding="async"' : 'decoding="async"') : 'loading="lazy" decoding="async"';
     var dim = o.w ? ' width="' + o.w + '" height="' + o.h + '"' : ' width="800" height="550"';
     var img = '<img src="' + src + '" alt="' + alt + '" ' + load + dim + (v && v.jpg ? ' srcset="' + v.jpg + '" sizes="' + sizes + '"' : "") + style + ">";
-    if (o.noAvif || !v || !(v.avif || v.webp)) return img; /* o.noAvif: hero em JPEG (AVIF não pintava em telas retina) */
+    if (o.noAvif || !v || !(v.avif || v.webp)) return img; /* o.noAvif: opção para forçar JPEG */
     return "<picture>" + (v.avif ? '<source type="image/avif" srcset="' + v.avif + '" sizes="' + sizes + '">' : "") + (v.webp ? '<source type="image/webp" srcset="' + v.webp + '" sizes="' + sizes + '">' : "") + img + "</picture>";
   }
   var fleetEl = $("#fleet"), emptyEl = $("#empty"), countEl = $("#count"), sortEl = $("#sort");
@@ -198,7 +198,7 @@
     var b = FROTA.filter(function (x) { return x.id === h.id; })[0]; h.b = b;
     var d = document.createElement("div"); d.className = "hslide";
     /* só o 1º slide carrega na hora (LCP); os outros entram logo após o load da página (ou antes, se alguém trocar de slide) */
-    h.el = d; h.html = function () { return pictureHtml(h.img, "", HSIZES, h.pos, { eager: true, priority: i === 0, noAvif: true, w: 1600, h: 1100 }); };
+    h.el = d; h.html = function () { return pictureHtml(h.img, "", HSIZES, h.pos, { eager: true, priority: i === 0, noAvif: false, w: 1600, h: 1100 }); };
     if (i === 0 || SHOT) d.innerHTML = h.html();
     hs.appendChild(d);
     var t = document.createElement("button"); t.type = "button";
