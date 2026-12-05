@@ -197,19 +197,24 @@
   HERO.forEach(function (h, i) {
     var b = FROTA.filter(function (x) { return x.id === h.id; })[0]; h.b = b;
     var d = document.createElement("div"); d.className = "hslide";
-    d.innerHTML = pictureHtml(h.img, "", HSIZES, h.pos, { eager: true, priority: i === 0, noAvif: true, w: 1600, h: 1100 });
+    /* só o 1º slide carrega na hora (LCP); os outros entram logo após o load da página (ou antes, se alguém trocar de slide) */
+    h.el = d; h.html = function () { return pictureHtml(h.img, "", HSIZES, h.pos, { eager: true, priority: i === 0, noAvif: true, w: 1600, h: 1100 }); };
+    if (i === 0 || SHOT) d.innerHTML = h.html();
     hs.appendChild(d);
     var t = document.createElement("button"); t.type = "button";
     t.setAttribute("aria-label", "Mostrar " + b.name); t.addEventListener("click", function () { showHero(i, true); });
     hd.appendChild(t);
   });
+  function fillHero(h) { if (!h.el.firstChild) h.el.innerHTML = h.html(); }
+  function fillAllHero() { HERO.forEach(fillHero); }
+  if (document.readyState === "complete") setTimeout(fillAllHero, 800); else window.addEventListener("load", function () { setTimeout(fillAllHero, 800); });
   function scheduleHero() {
     clearTimeout(hTimer);
     if (!reduce && !SHOT && !hPaused && !hHover && !document.hidden) hTimer = setTimeout(function () { showHero((hIdx + 1) % HERO.length); }, 6000);
   }
   function showHero(i, user) {
     hIdx = i;
-    var h = HERO[i], b = h.b;
+    var h = HERO[i], b = h.b; fillHero(h);
     $$(".hslide", hs).forEach(function (el, k) { el.classList.toggle("is-on", k === i); });
     $$("button", hd).forEach(function (el, k) { el.classList.remove("is-on", "is-done"); if (k === i) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current"); if (k < i) el.classList.add("is-done"); });
     var cur = $$("button", hd)[i]; void cur.offsetWidth; cur.classList.add("is-on");
