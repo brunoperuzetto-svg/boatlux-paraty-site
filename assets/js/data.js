@@ -14,7 +14,7 @@ window.BOATLUX = {
   marinaCoord: { lat: -23.2322, lon: -44.6942 },   // ponto da marina (OpenStreetMap)
   // ENDEREÇO COMPLETO da Marina Farol de Paraty: preencha quando tiver (rua, número, bairro, CEP).
   // Enquanto estiver vazio, o rodapé mostra só "Paraty, RJ". Não invente.
-  address: "",
+  address: "Rodovia BR-101, Km 575,5 · Paraty, RJ · 23970-000",
   // Link do Google Maps: troque por o link exato do Google Maps da marina, se preferir.
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=-23.2322,-44.6942",
 };
@@ -73,21 +73,21 @@ window.FROTA = [
     gallery: [I + "conquest-180-hero.jpg", M + "conquest-180-1.jpg", I + "conquest-180-1.jpg", I + "conquest-180-2.jpg"],
     items: ["Churrasqueira", "Geleira e pia", "Capota", "Sistema de som Bluetooth", "Equipada com torre de wake", "Salvatagem completa", "Comando eletrônico"] },
 
-  { id: "gtx-300", kind: "jet", year: null /* ANO do jet (ex.: 2025): preencha para aparecer no site */, code: "J4", name: "Sea-Doo GTX 300 Limited", alias: "Silver Shark", badge: "Premium",
+  { id: "gtx-300", kind: "jet", year: "2023", code: "J4", name: "Sea-Doo GTX 300 Limited", alias: "Silver Shark", badge: "Premium",
     tagline: "Navegação de alta performance",
     paxDay: 3, paxNight: 0, motor: "Rotax 1630 ACE Supercharged · 300 hp", cotas: 6,
     card: M + "gtx-300-1.jpg",
     gallery: [M + "gtx-300-1.jpg", M + "gtx-300-2.jpg", M + "gtx-300-3.jpg", M + "gtx-300-4.jpg", M + "gtx-300-5.jpg"],
     items: ["Motor supercharged 1630 ACE de 300 hp", "Painel com tela LCD", "Sistemas de reverso iBR e iDF anti-detritos", "Som Bluetooth 100 W", "Compartimento de 152 L e porta-objetos seco", "Escada, retrovisores, cabos e âncora", "Casco ST3"] },
 
-  { id: "wake-170", kind: "jet", year: null /* ANO do jet (ex.: 2025): preencha para aparecer no site */, code: "J5", name: "Sea-Doo Wake 170",
+  { id: "wake-170", kind: "jet", year: "2025", code: "J5", name: "Sea-Doo Wake 170",
     tagline: "Desempenho, versatilidade e diversão",
     paxDay: 3, paxNight: 0, motor: "Rotax 1630 ACE · 170 hp", cotas: 8,
     card: M + "wake-170-card.jpg",
     gallery: [M + "wake-170-card.jpg", M + "wake-170-det1.jpg", M + "wake-170-det2.jpg", M + "wake-170-capa-1.jpg"],
     items: ["Rotax 1630 ACE de 170 hp", "Sistemas de reverso iBR e iDF anti-detritos", "Torre de wake retrátil", "Som Bluetooth 100 W", "Compartimento de 152 L e porta-objetos seco", "Escada, retrovisores, cabos e âncora", "Casco Polytech"] },
 
-  { id: "wake-pro-230", kind: "jet", year: null /* ANO do jet (ex.: 2025): preencha para aparecer no site */, code: "J6", name: "Sea-Doo Wake Pro 230",
+  { id: "wake-pro-230", kind: "jet", year: "2026", code: "J6", name: "Sea-Doo Wake Pro 230",
     tagline: "Potência, desempenho e diversão",
     paxDay: 3, paxNight: 0, motor: "Rotax 1630 ACE · 230 hp", cotas: 8,
     card: I + "wake-pro-230-hero.jpg",
@@ -116,4 +116,4 @@ window.DESTINOS = [
 ];
 
 /* cache-bust: força o navegador a buscar as imagens novas */
-(function () { var v = "?v=2"; window.FROTA.forEach(function (f) { f.card += v; f.gallery = f.gallery.map(function (g) { return g + v; }); }); })();
+(function () { var v = "?v=3"; window.FROTA.forEach(function (f) { f.card += v; f.gallery = f.gallery.map(function (g) { return g + v; }); }); })();
